@@ -81,7 +81,7 @@ public class FloatingOverlayService extends Service {
             PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | Gravity.LEFT;
         params.x = 18; params.y = 140;
-        box.setOnTouchListener(new View.OnTouchListener() {
+        reading.setOnTouchListener(new View.OnTouchListener() {
             private int startX, startY;
             private float downX, downY;
             @Override public boolean onTouch(View v, MotionEvent e) {
