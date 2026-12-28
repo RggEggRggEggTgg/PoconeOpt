@@ -80,7 +80,7 @@ public class FloatingOverlayService extends Service {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
             PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | Gravity.LEFT;
-        params.x = getPreferences(MODE_PRIVATE).getInt("x", 18); params.y = getPreferences(MODE_PRIVATE).getInt("y", 140);
+        params.x = getSharedPreferences("hud_position", MODE_PRIVATE).getInt("x", 18); params.y = getSharedPreferences("hud_position", MODE_PRIVATE).getInt("y", 140);
         reading.setOnTouchListener(new View.OnTouchListener() {
             private int startX, startY;
             private float downX, downY;
@@ -96,7 +96,7 @@ public class FloatingOverlayService extends Service {
                     try { manager.updateViewLayout(pill, params); } catch (Exception ignored) { }
                     return true;
                 }
-                if (e.getAction() == MotionEvent.ACTION_UP) { getPreferences(MODE_PRIVATE).edit().putInt("x", params.x).putInt("y", params.y).apply(); return true; }
+                if (e.getAction() == MotionEvent.ACTION_UP) { getSharedPreferences("hud_position", MODE_PRIVATE).edit().putInt("x", params.x).putInt("y", params.y).apply(); return true; }
                 return false;
             }
         });
