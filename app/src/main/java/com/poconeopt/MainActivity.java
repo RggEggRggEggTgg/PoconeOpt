@@ -133,7 +133,7 @@ public class MainActivity extends Activity {
         LinearLayout overlay = card();
         overlay.addView(text("BATTERY TEMPERATURE HUD", 11, CYAN, true));
         overlay.addView(text("Movable battery temperature", 18, Color.WHITE, true));
-        overlay.addView(text("Shows FPS availability, display refresh rate and battery temperature. Android 8.1 does not grant ordinary apps access to another game's real FPS.", 12, Color.rgb(175, 190, 215), false));
+        overlay.addView(text("Live battery temperature in degrees Celsius. Drag the HUD to move it.", 12, Color.rgb(175, 190, 215), false));
         overlay.addView(button("ENABLE TEMPERATURE HUD", CYAN, v -> enableOverlay()));
         root.addView(overlay);
 
