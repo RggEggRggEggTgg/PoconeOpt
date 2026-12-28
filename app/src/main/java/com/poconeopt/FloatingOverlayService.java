@@ -35,7 +35,7 @@ public class FloatingOverlayService extends Service {
                     Intent b = registerReceiver(null, new IntentFilterCompat().batteryFilter());
                     if (b != null) temp = b.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, 0) / 10f;
                 } catch (Exception ignored) { }
-                reading.setText("FPS  --   •   " + hz + "Hz\nGAME FPS UNAVAILABLE  •  " + String.format(Locale.US, "%.1f°C", temp));
+                reading.setText(String.format(Locale.US, "BATTERY  %.1f°C", temp));
             }
             handler.postDelayed(this, 1800);
         }
@@ -60,7 +60,7 @@ public class FloatingOverlayService extends Service {
         bg.setStroke(2, Color.rgb(45, 225, 255));
         box.setBackground(bg);
         reading = new TextView(this);
-        reading.setText("FPS  --   •   60Hz\nGAME FPS UNAVAILABLE");
+        reading.setText("BATTERY  --°C");
         reading.setTextColor(Color.WHITE);
         reading.setTextSize(10);
         reading.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
@@ -80,7 +80,7 @@ public class FloatingOverlayService extends Service {
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE | WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL,
             PixelFormat.TRANSLUCENT);
         params.gravity = Gravity.TOP | Gravity.LEFT;
-        params.x = 18; params.y = 140;
+        params.x = getPreferences(MODE_PRIVATE).getInt("x", 18); params.y = getPreferences(MODE_PRIVATE).getInt("y", 140);
         reading.setOnTouchListener(new View.OnTouchListener() {
             private int startX, startY;
             private float downX, downY;
@@ -96,7 +96,8 @@ public class FloatingOverlayService extends Service {
                     try { manager.updateViewLayout(pill, params); } catch (Exception ignored) { }
                     return true;
                 }
-                return e.getAction() == MotionEvent.ACTION_UP;
+                if (e.getAction() == MotionEvent.ACTION_UP) { getPreferences(MODE_PRIVATE).edit().putInt("x", params.x).putInt("y", params.y).apply(); return true; }
+                return false;
             }
         });
         manager.addView(pill, params);
