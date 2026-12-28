@@ -115,7 +115,7 @@ public class MainActivity extends Activity {
         TextView live = text("GAMING SESSION", 11, CYAN, true);
         hero.addView(live);
         hero.addView(text("Ready when you are.", 21, Color.WHITE, true));
-        hero.addView(text("Safe system-level tools. No fake overclocking or invented FPS readings.", 12, Color.rgb(175, 190, 215), false));
+        hero.addView(text("Quick gaming controls and battery temperature overlay.", 12, Color.rgb(175, 190, 215), false));
         Button start = button("ACTIVATE GAMING MODE", PURPLE, v -> activateGamingMode());
         LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, dp(48));
         sp.setMargins(0, dp(14), 0, 0);
@@ -127,14 +127,14 @@ public class MainActivity extends Activity {
         float temp = getBatteryTemperature();
         stats.addView(text(String.format(java.util.Locale.US, "BATTERY  •  %.1f°C", temp), 17, Color.WHITE, true));
         stats.addView(text("DISPLAY  •  " + getRefreshRate() + " Hz", 14, Color.rgb(185, 202, 225), true));
-        stats.addView(text("GAME FPS  •  NOT EXPOSED BY STOCK ANDROID 8.1", 10, Color.rgb(255, 190, 105), true));
+        
         root.addView(stats);
 
         LinearLayout overlay = card();
-        overlay.addView(text("FLOATING HUD", 11, CYAN, true));
-        overlay.addView(text("Movable overlay over other apps", 18, Color.WHITE, true));
+        overlay.addView(text("BATTERY TEMPERATURE HUD", 11, CYAN, true));
+        overlay.addView(text("Movable battery temperature", 18, Color.WHITE, true));
         overlay.addView(text("Shows FPS availability, display refresh rate and battery temperature. Android 8.1 does not grant ordinary apps access to another game's real FPS.", 12, Color.rgb(175, 190, 215), false));
-        overlay.addView(button("ENABLE FLOATING HUD", CYAN, v -> enableOverlay()));
+        overlay.addView(button("ENABLE TEMPERATURE HUD", CYAN, v -> enableOverlay()));
         root.addView(overlay);
 
         LinearLayout controls = card();
@@ -165,7 +165,7 @@ public class MainActivity extends Activity {
         games.addView(button("SHOW INSTALLED GAMES", PURPLE, v -> showGames()));
         root.addView(games);
 
-        root.addView(text("POCONE OPT  •  BUILD 1.0  •  THERMAL SAFETY ALWAYS ON", 9, Color.rgb(105, 127, 160), true));
+        root.addView(text("POCONE OPT  •  BUILD 1.1  •  THERMAL SAFETY ALWAYS ON", 9, Color.rgb(105, 127, 160), true));
     }
 
     private float getBatteryTemperature() {
